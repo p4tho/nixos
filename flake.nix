@@ -38,20 +38,30 @@ home-manager.nixosModules.default
 
   boot.loader.grub = {
     enable = true;
-    device = "/dev/sda";
+    efiSupport = true;
+    device = "nodev";
   };
+  boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  # Sway
+  services.xserver.enable = false;
+  security.polkit.enable = true;
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true; # Sets GTK env vars
+  };
+  services.greetd = {
+    enable = true;
+    settings.default_session.command = "${pkgs.sway}/bin/sway";
+  };
+
   services.pipewire = {
     enable = true;
     pulse.enable = true;
   };
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
 
   # Users
   users.groups.kiichi = {};

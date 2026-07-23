@@ -4,6 +4,7 @@
   imports = [
     ./programs/kitty.nix
     ./programs/nixvim.nix
+    ./programs/sway.nix
     ./programs/zed.nix
   ];
 
